@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+
+[[mods]]
+modId="cheatclient"
+version="${file.jarVersion}"
+displayName="CheatClient"
+authors="example"
+description='''Клиентский utility-мод для Minecraft 1.16.5'''
+
+[[dependencies.cheatclient]]
+    modId="forge"
+    mandatory=true
+    versionRange="[36.2,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.cheatclient]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.16.5,1.17)"
+    ordering="NONE"
+    side="CLIENT"

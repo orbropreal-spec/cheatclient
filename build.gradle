@@ -1,0 +1,57 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.77', changing: true
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'java'
+
+group = mod_group
+version = mod_version
+archivesBaseName = 'cheatclient'
+
+// Компиляция строго под Java 8
+java.toolchain.languageVersion = JavaLanguageVersion.of(8)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'info'
+            mods {
+                cheatclient { source sourceSets.main }
+            }
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'   // комментарии на русском
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title'   : 'cheatclient',
+            'Specification-Vendor'  : 'example',
+            'Specification-Version' : '1',
+            'Implementation-Title'  : project.name,
+            'Implementation-Vendor' : 'example',
+            'Implementation-Version': project.version
+        ])
+    }
+}
+
+// Переобфускация jar под игру
+jar.finalizedBy('reobfJar')
